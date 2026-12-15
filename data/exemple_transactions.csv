@@ -1,0 +1,13 @@
+date_operation,montant,categorie,type,description
+2027-01-05,85000,Ventes,revenu,Facture clients janvier
+2027-01-12,22000,Prestations,revenu,Mission conseil
+2027-01-02,38000,Salaires,depense,Paie janvier
+2027-01-03,9000,Loyer,depense,Loyer bureaux
+2027-01-15,4500,Fournitures,depense,Matériel de bureau
+2027-01-20,7800,Marketing,depense,Campagne publicitaire
+2027-02-05,91000,Ventes,revenu,Facture clients février
+2027-02-14,18500,Prestations,revenu,Formation
+2027-02-02,38000,Salaires,depense,Paie février
+2027-02-03,9000,Loyer,depense,Loyer bureaux
+2027-02-17,6200,Fournitures,depense,Équipement
+2027-02-21,11400,Marketing,depense,Salon professionnel
