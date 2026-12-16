@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../AuthContext'
 import { useEntite } from '../EntiteContext'
+import { Marque } from './ui'
 
 const LIENS = [
   ['/', 'Tableau de bord'],
@@ -23,47 +24,54 @@ export default function Layout() {
     api.get('/notifications', { params: { non_lues: true } }).then((r) => setNonLues(r.data.length)).catch(() => {})
   }, [location.pathname, entiteId, periode])
 
+  const liens = user.role === 'admin' ? [...LIENS, ['/admin', 'Administration']] : LIENS
   const lien = ({ isActive }) =>
-    `flex items-center justify-between rounded-lg px-3 py-2 text-sm ${isActive ? 'bg-white/15 font-semibold text-white' : 'text-blue-100 hover:bg-white/10'}`
+    `flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-0.5 text-sm font-medium transition-colors ${isActive ? 'border-brand-700 text-slate-900' : 'border-transparent text-slate-500 hover:border-slate-400 hover:text-slate-900'}`
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="hidden w-60 shrink-0 flex-col bg-brand-900 p-4 md:flex">
-        <div className="mb-6 px-3 text-xl font-bold tracking-tight text-white">Fin<span className="text-sky-300">Dash</span></div>
-        <nav className="flex flex-col gap-1">
-          {LIENS.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === '/'} className={lien}>
-              {label}
-              {to === '/alertes' && nonLues > 0 && <span className="rounded-full bg-red-500 px-2 text-xs text-white">{nonLues}</span>}
-            </NavLink>
-          ))}
-          {user.role === 'admin' && <NavLink to="/admin" className={lien}>Administration</NavLink>}
-        </nav>
-        <div className="mt-auto px-3 text-xs text-blue-200">
-          <div className="font-medium text-white">{user.nom || user.email}</div>
-          <div className="mb-2 capitalize">{user.role}</div>
-          <button onClick={logout} className="underline hover:text-white">Se déconnecter</button>
+    <div className="min-h-screen">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-sm focus:text-slate-50">Aller au contenu</a>
+      <header className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+        <div className="flex items-center justify-between gap-4 pb-4">
+          <NavLink to="/" aria-label="FinDash, accueil"><Marque /></NavLink>
+          <div className="flex items-center gap-4">
+            <div className="hidden text-right text-xs leading-tight sm:block">
+              <div className="font-semibold text-slate-900">{user.nom || user.email}</div>
+              <div className="capitalize text-slate-500">{user.role}</div>
+            </div>
+            <button onClick={logout} className="btn-light">Se déconnecter</button>
+          </div>
         </div>
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-end gap-4 border-b border-slate-200 bg-white px-6 py-3">
-          <div className="min-w-48">
-            <label className="label">Entité</label>
-            <select className="input" value={entiteId ?? ''} onChange={(e) => setEntiteId(Number(e.target.value))}>
-              {entites.length === 0 && <option value="">Aucune entité</option>}
-              {entites.map((e) => <option key={e.id} value={e.id}>{e.nom} ({e.devise})</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="label">Période</label>
-            <input type="month" className="input" value={periode} onChange={(e) => e.target.value && setPeriode(e.target.value)} />
-          </div>
-          <nav className="ml-auto flex flex-wrap gap-2 md:hidden">
-            {LIENS.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className="text-xs text-brand-600 underline">{label}</NavLink>)}
+        <div className="rule-double" />
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-slate-300">
+          <nav aria-label="Navigation principale" className="-mb-px flex max-w-full gap-6 overflow-x-auto">
+            {liens.map(([to, label]) => (
+              <NavLink key={to} to={to} end={to === '/'} className={lien}>
+                {label}
+                {to === '/alertes' && nonLues > 0 && (
+                  <span className="rounded-sm bg-red-600 px-1.5 text-xs font-semibold leading-5 text-white">
+                    <span className="sr-only">{nonLues} non lues</span><span aria-hidden="true">{nonLues}</span>
+                  </span>
+                )}
+              </NavLink>
+            ))}
           </nav>
-        </header>
-        <main className="flex-1 p-6"><Outlet /></main>
-      </div>
+          <div className="flex items-end gap-5 pb-2">
+            <label className="block">
+              <span className="label">Société</span>
+              <select className="input !w-auto min-w-44" value={entiteId ?? ''} onChange={(e) => setEntiteId(Number(e.target.value))}>
+                {entites.length === 0 && <option value="">Aucune entité</option>}
+                {entites.map((e) => <option key={e.id} value={e.id}>{e.nom} ({e.devise})</option>)}
+              </select>
+            </label>
+            <label className="block">
+              <span className="label">Période</span>
+              <input type="month" className="input !w-auto" value={periode} onChange={(e) => e.target.value && setPeriode(e.target.value)} />
+            </label>
+          </div>
+        </div>
+      </header>
+      <main id="contenu" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10"><Outlet /></main>
     </div>
   )
 }
