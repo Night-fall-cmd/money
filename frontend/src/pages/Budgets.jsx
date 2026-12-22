@@ -54,13 +54,13 @@ export default function Budgets() {
           <thead><tr><th className="th">Catégorie</th><th className="th text-right">Prévu</th><th className="th text-right">Réalisé</th><th className="th text-right">Écart</th><th className="th text-right">Écart %</th><th className="th" /></tr></thead>
           <tbody>
             {(comp?.lignes ?? []).map((l) => (
-              <tr key={l.categorie_id} className={l.depasse ? 'bg-red-50' : ''}>
+              <tr key={l.categorie_id} className={l.depasse ? 'bg-crimson-950/60' : ''}>
                 <td className="td">{l.categorie} <span className="text-xs text-slate-400">{l.type}</span></td>
                 <td className="td text-right">{argent(l.prevu, comp.devise)}</td>
                 <td className="td text-right">{argent(l.realise, comp.devise)}</td>
                 <td className="td text-right">{argent(l.ecart, comp.devise)}</td>
                 <td className="td text-right">{l.ecart_pct != null ? `${l.ecart_pct} %` : '-'}</td>
-                <td className="td">{l.depasse && <span className="rounded bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">Dépassé</span>}</td>
+                <td className="td">{l.depasse && <span className="rounded border border-crimson-500/30 bg-crimson-950 px-2 py-0.5 text-[11px] font-medium text-crimson-400">Dépassé</span>}</td>
               </tr>
             ))}
             {comp && comp.lignes.length === 0 && <tr><td className="td text-slate-500" colSpan={6}>Aucun budget ni transaction pour cette période.</td></tr>}

@@ -120,9 +120,9 @@ export default function Transactions() {
               {page.items.map((t) => (
                 <tr key={t.id}>
                   <td className="td">{t.date_operation}</td>
-                  <td className="td">{t.categorie_nom} <span className={`ml-1 rounded px-1.5 text-xs ${t.type === 'revenu' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>{t.type}</span></td>
+                  <td className="td">{t.categorie_nom} <span className={`ml-1 rounded px-1.5 text-xs ${t.type === 'revenu' ? 'border border-sage-500/30 bg-emerald-50 text-sage-400' : 'border border-crimson-500/30 bg-crimson-950 text-crimson-400'}`}>{t.type}</span></td>
                   <td className="td text-slate-500">{t.description}</td>
-                  <td className={`td text-right font-medium ${t.type === 'revenu' ? 'text-emerald-600' : 'text-red-600'}`}>{t.type === 'revenu' ? '+' : '-'}{argent(t.montant, entite?.devise)}</td>
+                  <td className={`td text-right font-medium ${t.type === 'revenu' ? 'font-mono text-sage-400' : 'font-mono text-crimson-400'}`}>{t.type === 'revenu' ? '+' : '-'}{argent(t.montant, entite?.devise)}</td>
                   {ecriture && <td className="td text-right"><button className="btn-danger" onClick={() => supprimer(t.id)}>Supprimer</button></td>}
                 </tr>
               ))}
