@@ -1,91 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply bg-canvas;
-    color-scheme: dark;
-  }
-  body {
-    @apply font-sans text-[0.875rem] leading-normal text-slate-100 antialiased selection:bg-steel-500/30 selection:text-white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
-  :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-steel-500;
-  }
-  input[type='checkbox'] {
-    @apply h-4 w-4 rounded border-stroke-strong bg-canvas accent-steel-500;
-  }
-  table {
-    @apply border-collapse;
-  }
-  code {
-    @apply rounded border border-stroke bg-canvas px-1.5 py-0.5 font-mono text-[0.8em] text-slate-200;
-  }
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #111418;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #272E3B;
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #343E4F;
-  }
+  html { @apply bg-canvas; color-scheme: light; }
+  body { @apply font-sans text-sm leading-relaxed text-slate-200 antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-steel-500; }
+  input[type='checkbox'] { @apply h-4 w-4 accent-steel-500; }
+  table { @apply border-collapse; }
   @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-      transition-duration: .01ms !important;
-      animation-duration: .01ms !important;
-    }
+    *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
 }
 
 @layer components {
+  /* Cartes structurées : surface claire, bordure fine et densité équilibrée */
   .card {
-    @apply rounded-lg border border-stroke bg-sheet p-4 shadow-card sm:p-5;
+    @apply rounded-xl border border-stroke bg-slate-950 p-5 shadow-card transition-shadow;
   }
-  .card h2 {
-    @apply font-sans text-[0.875rem] font-semibold tracking-tight text-slate-50;
+  .card:hover {
+    box-shadow: 0 4px 14px rgba(16, 28, 38, 0.06);
   }
+  .card h2 { @apply text-[15px] font-semibold tracking-tight text-slate-50; }
+
   .btn {
-    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-steel-400/30 bg-steel-500 px-3.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-steel-600 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-steel-500 px-4 text-sm font-medium text-white shadow-sm transition-all hover:bg-steel-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-light {
-    @apply inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md border border-stroke bg-elevated px-3 text-xs font-medium text-slate-200 transition-colors hover:border-stroke-strong hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-stroke bg-slate-950 px-3.5 text-sm font-medium text-steel-500 transition-colors hover:border-stroke-strong hover:bg-elevated/60 disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-danger {
-    @apply inline-flex min-h-8 items-center justify-center rounded-md px-2.5 text-xs font-medium text-crimson-400 transition-colors hover:bg-crimson-950;
+    @apply inline-flex min-h-9 items-center rounded-lg px-2.5 text-sm text-slate-400 transition-colors hover:bg-crimson-950 hover:text-crimson-400;
   }
   .input {
-    @apply min-h-9 w-full rounded-md border border-stroke bg-canvas px-3 py-1.5 text-xs text-slate-100 transition-colors placeholder:text-slate-500 hover:border-stroke-strong focus:border-steel-500 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply min-h-10 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-50 transition-colors placeholder:text-slate-600 hover:border-slate-500 focus:border-steel-500 focus:ring-2 focus:ring-steel-500/15 disabled:opacity-50;
   }
-  .label {
-    @apply mb-1 block text-[0.75rem] font-medium text-slate-400;
-  }
+  .label { @apply mb-1.5 block text-xs font-medium text-slate-300; }
+
   .th {
-    @apply border-b border-stroke bg-canvas/50 px-3 py-2.5 text-left text-[0.75rem] font-medium tracking-wide text-slate-400 first:pl-0 last:pr-0;
+    @apply border-b border-stroke bg-sheet/70 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-400 first:rounded-tl-md last:rounded-tr-md;
   }
   .td {
-    @apply border-b border-stroke/70 px-3 py-2.5 text-[0.8125rem] tabular-nums text-slate-200 first:pl-0 last:pr-0;
+    @apply border-b border-stroke/80 px-3 py-3 text-sm text-slate-100;
   }
-  tbody tr {
-    @apply transition-colors hover:bg-white/[0.02];
-  }
-  tbody tr:last-child > .td {
-    @apply border-b-0;
-  }
-  tfoot .td {
-    @apply border-t border-stroke-strong bg-canvas/40 font-semibold text-slate-50;
-  }
-  .titre-page > span {
-    @apply ml-2 font-sans text-xs font-medium tracking-normal text-slate-400;
-  }
+  tbody tr { @apply transition-colors hover:bg-sheet/50; }
+  tbody tr:last-child > .td { @apply border-b-0; }
+  tfoot .td { @apply border-t border-stroke-strong bg-sheet/60 font-semibold text-slate-50; }
+
+  .titre-page > span { @apply ml-2.5 text-sm font-normal text-slate-400; }
 }
+
+h1.titre-page { font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+.card .text-2xl.tabular-nums { font-size: 1.85rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+main .grid.gap-4 { gap: 1.15rem; }
+main .space-y-5 > * + * { margin-top: 1.25rem; }

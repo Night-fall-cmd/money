@@ -19,7 +19,7 @@ import { useEntite } from '../EntiteContext'
 import { argent, decaler } from '../format'
 
 ChartJS.register(BarController, BarElement, CategoryScale, Filler, LineController, LineElement, LinearScale, PointElement, Tooltip)
-ChartJS.defaults.font.family = 'Inter, system-ui, sans-serif'
+ChartJS.defaults.font.family = 'IBM Plex Sans, system-ui, sans-serif'
 ChartJS.defaults.color = '#7B8798'
 
 const LONG = { month: 'long', year: 'numeric' }
@@ -50,7 +50,7 @@ function DeltaBadge({ actuel, avant, hausseBonne = true, depuis }) {
   )
 }
 
-function Sparkline({ points = [], color = '#5C93C4' }) {
+function Sparkline({ points = [], color = '#0F5C63' }) {
   if (points.length < 2) return null
   const min = Math.min(...points)
   const max = Math.max(...points)
@@ -171,42 +171,11 @@ export default function Dashboard() {
     labels: evolution.map((p) => mois(p.periode, { month: 'short' })),
     datasets: [
       {
-        type: 'line',
-        label: 'Chiffre d’affaires (courbe)',
-        data: evolution.map((p) => p.ca),
-        borderColor: '#5C93C4',
-        backgroundColor: 'rgba(59, 110, 156, 0.10)',
-        pointBackgroundColor: '#111418',
-        pointBorderColor: '#5C93C4',
-        pointBorderWidth: 2,
-        pointRadius: 3.5,
-        pointHoverRadius: 5,
-        borderWidth: 1.75,
-        tension: 0.15,
-        fill: true,
-        order: 0,
-      },
-      {
-        type: 'line',
-        label: 'Charges (courbe)',
-        data: evolution.map((p) => p.charges),
-        borderColor: '#49A38F',
-        backgroundColor: 'transparent',
-        pointBackgroundColor: '#111418',
-        pointBorderColor: '#49A38F',
-        pointBorderWidth: 2,
-        pointRadius: 3,
-        pointHoverRadius: 4.5,
-        borderWidth: 1.5,
-        tension: 0.15,
-        order: 1,
-      },
-      {
         type: 'bar',
         label: 'Chiffre d’affaires',
         data: evolution.map((p) => p.ca),
-        backgroundColor: '#3B6E9C',
-        hoverBackgroundColor: '#4C82B4',
+        backgroundColor: '#0F5C63',
+        hoverBackgroundColor: '#0A464C',
         borderRadius: 2,
         barPercentage: 0.72,
         categoryPercentage: 0.62,
@@ -216,8 +185,8 @@ export default function Dashboard() {
         type: 'bar',
         label: 'Charges',
         data: evolution.map((p) => p.charges),
-        backgroundColor: '#2F7D6D',
-        hoverBackgroundColor: '#3A9481',
+        backgroundColor: '#C3CCD2',
+        hoverBackgroundColor: '#A9B5BD',
         borderRadius: 2,
         barPercentage: 0.72,
         categoryPercentage: 0.62,
@@ -233,16 +202,16 @@ export default function Dashboard() {
     scales: {
       x: {
         grid: { display: false },
-        border: { color: '#272E3B' },
+        border: { color: '#CBD2D8' },
         ticks: { color: '#7B8798', font: { size: 11 }, maxRotation: 0 },
       },
       y: {
         beginAtZero: true,
-        grid: { color: 'rgba(39, 46, 59, 0.7)' },
+        grid: { color: '#EDF0F2' },
         border: { display: false },
         ticks: {
           color: '#7B8798',
-          font: { size: 11, family: '"JetBrains Mono", monospace' },
+          font: { size: 11, family: '"IBM Plex Sans", monospace' },
           maxTicksLimit: 6,
           callback: (v) => compact.format(v),
         },
@@ -290,12 +259,12 @@ export default function Dashboard() {
       {kpis && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <KpiCard
-            label="Chiffre d’affaires consolidé"
+            label="Chiffre d’affaires"
             valeur={kpis.ca}
             devise={devise}
             delta={<DeltaBadge actuel={kpis.ca} avant={prev?.ca} depuis={depuis} />}
             footerLeft={`Résultat net : ${rond(kpis.marge, devise)}`}
-            footerRight={<Sparkline points={evolution.slice(-6).map((e) => e.ca)} color="#5C93C4" />}
+            footerRight={<Sparkline points={evolution.slice(-6).map((e) => e.ca)} color="#0F5C63" />}
           />
           <KpiCard
             label="Charges d’exploitation"
@@ -303,7 +272,7 @@ export default function Dashboard() {
             devise={devise}
             delta={<DeltaBadge actuel={kpis.charges} avant={prev?.charges} hausseBonne={false} depuis={depuis} />}
             footerLeft={tauxExecBudget != null ? `${pct(tauxExecBudget)} du budget engagé` : `${depenses.length} postes de charges`}
-            footerRight={<Sparkline points={evolution.slice(-6).map((e) => e.charges)} color="#49A38F" />}
+            footerRight={<Sparkline points={evolution.slice(-6).map((e) => e.charges)} color="#7D8B95" />}
           />
           <KpiCard
             label="Trésorerie nette"
@@ -311,7 +280,7 @@ export default function Dashboard() {
             devise={devise}
             delta={<DeltaBadge actuel={kpis.tresorerie} avant={prev?.tresorerie} depuis={depuis} />}
             footerLeft={`Flux du mois : ${kpis.marge >= 0 ? '+' : ''}${rond(kpis.marge, devise)}`}
-            footerRight={<Sparkline points={evolution.slice(-6).map((e) => e.tresorerie)} color="#5C93C4" />}
+            footerRight={<Sparkline points={evolution.slice(-6).map((e) => e.tresorerie)} color="#0F5C63" />}
           />
           <KpiCard
             label="Marge opérationnelle"
@@ -321,7 +290,7 @@ export default function Dashboard() {
                 {depasses > 0 ? `${depasses} dépassement(s) budget` : 'Budgets sous contrôle'}
               </span>
             }
-            footerLeft={`Seuil cible : 20,0 %`}
+            footerLeft={`Résultat sur chiffre d’affaires`}
             footerRight={
               <div className="relative h-1.5 w-16 rounded-full bg-canvas">
                 <div
@@ -356,7 +325,7 @@ export default function Dashboard() {
               Chiffre d’affaires
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-sage-500" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-slate-600" aria-hidden="true" />
               Charges d’exploitation
             </span>
           </div>
@@ -451,7 +420,6 @@ export default function Dashboard() {
                   <th className="th">Catégorie</th>
                   <th className="th">Libellé</th>
                   <th className="th text-right">Montant</th>
-                  <th className="th text-right">Statut</th>
                 </tr>
               </thead>
               <tbody>
@@ -463,22 +431,11 @@ export default function Dashboard() {
                     <td className="td text-right font-mono text-xs font-medium text-slate-100">
                       {t.type === 'revenu' ? '+' : '−'}{argent(t.montant, devise)}
                     </td>
-                    <td className="td text-right">
-                      {t.type === 'revenu' ? (
-                        <span className="inline-flex rounded border border-steel-500/30 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-800">
-                          Comptabilisé
-                        </span>
-                      ) : (
-                        <span className="inline-flex rounded border border-sage-500/30 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-sage-400">
-                          Rapproché
-                        </span>
-                      )}
-                    </td>
                   </tr>
                 ))}
                 {transactions.length === 0 && (
                   <tr>
-                    <td className="td py-6 text-center text-xs text-slate-500" colSpan={5}>
+                    <td className="td py-6 text-center text-xs text-slate-500" colSpan={4}>
                       Aucune écriture enregistrée pour cette entité.
                     </td>
                   </tr>
